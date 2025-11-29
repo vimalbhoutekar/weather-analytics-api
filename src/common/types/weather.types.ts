@@ -1,12 +1,4 @@
-/**
- * Weather Types & Interfaces
- * External API responses and internal data structures
- */
-
-// ============================================================================
 // External API Response Types (OpenWeatherMap)
-// ============================================================================
-
 export interface OpenWeatherMapResponse {
   coord: {
     lon: number;
@@ -90,10 +82,8 @@ export interface OpenWeatherForecastResponse {
   };
 }
 
-// ============================================================================
-// Internal Service Types
-// ============================================================================
 
+// Internal Service Types
 export interface WeatherDataResult {
   cityName: string;
   country: string;
@@ -160,10 +150,8 @@ export enum WarningSeverity {
   CRITICAL = 'CRITICAL',
 }
 
-// ============================================================================
-// Analytics Types
-// ============================================================================
 
+// Analytics Types
 export interface TemperatureStats {
   city: string;
   temp: number;
@@ -179,7 +167,7 @@ export interface CitiesAnalytics {
   successfulFetches: number;
   failedFetches: number;
   analyzedAt: Date;
-  errors: CityAnalyticsError[]; // Required, not optional
+  errors: CityAnalyticsError[];
 }
 
 export interface CityAnalyticsError {
@@ -188,10 +176,8 @@ export interface CityAnalyticsError {
   timestamp: Date;
 }
 
-// ============================================================================
-// Cache Types
-// ============================================================================
 
+// Cache Types
 export interface CachedWeatherData {
   data: WeatherDataResult;
   cachedAt: Date;

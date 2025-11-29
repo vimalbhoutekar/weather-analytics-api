@@ -163,10 +163,6 @@ model SystemSetting {
   @@map("system_setting")
 }
 
-
-// Add these models to your existing schema.prisma file
-// Place them after your existing models
-
 enum TemperatureUnit {
   Celsius    @map("celsius")
   Fahrenheit @map("fahrenheit")

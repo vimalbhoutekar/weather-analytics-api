@@ -8,18 +8,16 @@ export class CityService {
 
   constructor(private readonly prisma: PrismaService) {}
 
-  /**
-   * Get all cities
-   */
+  // Get all cities
+
   async getAllCities(): Promise<CityResponseDto[]> {
     return this.prisma.city.findMany({
       orderBy: { name: 'asc' },
     });
   }
 
-  /**
-   * Get city by name
-   */
+  // Get city by name
+
   async getCityByName(name: string): Promise<CityResponseDto> {
     const city = await this.prisma.city.findUnique({
       where: { name },
@@ -32,9 +30,9 @@ export class CityService {
     return city;
   }
 
-  /**
-   * Auto-create city if not exists (Internal use)
-   * Called automatically when weather data is fetched
+  /*
+   Auto-create city if not exists (Internal use)
+   Called automatically when weather data is fetched
    */
   async findOrCreateCity(
     name: string,
@@ -65,7 +63,9 @@ export class CityService {
 
       return city;
     } catch (error) {
-      this.logger.error(`Failed to find or create city ${name}: ${error.message}`);
+      this.logger.error(
+        `Failed to find or create city ${name}: ${error.message}`,
+      );
       throw error;
     }
   }

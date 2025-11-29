@@ -11,14 +11,13 @@ export class CityResponseDto {
   country: string;
 
   @ApiPropertyOptional({ example: 19.076 })
-  latitude?: number | null;  // Changed: Add null
+  latitude?: number | null;  
 
   @ApiPropertyOptional({ example: 72.8777 })
-  longitude?: number | null;  // Changed: Add null
+  longitude?: number | null; 
 
   @ApiPropertyOptional({ example: 'Asia/Kolkata' })
-  timezone?: string | null;  // Changed: Add null
-
+  timezone?: string | null; 
   @ApiProperty()
   createdAt: Date;
 

@@ -23,18 +23,19 @@ export class WeatherService {
     private readonly prisma: PrismaService,
   ) {}
 
-  /**
-   * Get complete weather analytics for a single city
-   */
+  // Get complete weather analytics for a single city
+
   async getCityAnalytics(cityName: string): Promise<CityWeatherAnalytics> {
     try {
       // Try to get from cache first
-      let weatherData = await this.weatherCacheService.getCachedWeather(cityName);
-      
+      let weatherData =
+        await this.weatherCacheService.getCachedWeather(cityName);
+
       // If not in cache, fetch from API
       if (!weatherData) {
-        weatherData = await this.weatherApiService.fetchCurrentWeather(cityName);
-        
+        weatherData =
+          await this.weatherApiService.fetchCurrentWeather(cityName);
+
         if (!weatherData.success) {
           throw new HttpException(
             weatherData.error || 'Failed to fetch weather data',
@@ -51,26 +52,30 @@ export class WeatherService {
 
       // Get forecast (try cache first)
       let forecast = await this.weatherCacheService.getCachedForecast(cityName);
-      
+
       if (!forecast) {
         forecast = await this.weatherApiService.fetchForecast(cityName);
         await this.weatherCacheService.cacheForecast(cityName, forecast);
-        
+
         // Save forecast to database
         await this.saveForecastData(cityName, forecast);
       }
 
       // Analyze and return
-      return this.weatherAnalyticsService.analyzeCityWeather(weatherData, forecast);
+      return this.weatherAnalyticsService.analyzeCityWeather(
+        weatherData,
+        forecast,
+      );
     } catch (error) {
-      this.logger.error(`Failed to get analytics for ${cityName}: ${error.message}`);
+      this.logger.error(
+        `Failed to get analytics for ${cityName}: ${error.message}`,
+      );
       throw error;
     }
   }
 
-  /**
-   * Analyze weather across multiple cities
-   */
+  // Analyze weather across multiple cities
+
   async analyzeCities(
     cityNames: string[],
     hotCityThreshold?: number,
@@ -79,7 +84,9 @@ export class WeatherService {
 
     try {
       // Fetch weather data for all cities in parallel
-      const weatherPromises = cityNames.map((city) => this.fetchCityWeatherWithCache(city));
+      const weatherPromises = cityNames.map((city) =>
+        this.fetchCityWeatherWithCache(city),
+      );
       const weatherResults = await Promise.all(weatherPromises);
 
       // Analyze the results
@@ -102,18 +109,21 @@ export class WeatherService {
     }
   }
 
-  /**
-   * Fetch weather data for a city (with caching)
-   */
-  private async fetchCityWeatherWithCache(cityName: string): Promise<WeatherDataResult> {
+  // Fetch weather data for a city (with caching)
+
+  private async fetchCityWeatherWithCache(
+    cityName: string,
+  ): Promise<WeatherDataResult> {
     try {
       // Try cache first
-      let weatherData = await this.weatherCacheService.getCachedWeather(cityName);
+      let weatherData =
+        await this.weatherCacheService.getCachedWeather(cityName);
 
       if (!weatherData) {
         // Fetch from API
-        weatherData = await this.weatherApiService.fetchCurrentWeather(cityName);
-        
+        weatherData =
+          await this.weatherApiService.fetchCurrentWeather(cityName);
+
         // Cache and save if successful
         if (weatherData.success) {
           await this.weatherCacheService.cacheWeather(cityName, weatherData);
@@ -123,7 +133,9 @@ export class WeatherService {
 
       return weatherData;
     } catch (error) {
-      this.logger.error(`Error fetching weather for ${cityName}: ${error.message}`);
+      this.logger.error(
+        `Error fetching weather for ${cityName}: ${error.message}`,
+      );
       return {
         cityName,
         country: '',
@@ -143,18 +155,18 @@ export class WeatherService {
     }
   }
 
-  /**
-   * Clear all weather cache
-   */
+  // Clear all weather cache
+
   async clearCache(): Promise<{ message: string }> {
     await this.weatherCacheService.clearAllCache();
     return { message: 'Weather cache cleared successfully' };
   }
 
-  /**
-   * Save city and weather data to database (Auto-save pattern)
-   */
-  private async saveCityAndWeatherData(weatherData: WeatherDataResult): Promise<void> {
+  // Save city and weather data to database (Auto-save pattern)
+
+  private async saveCityAndWeatherData(
+    weatherData: WeatherDataResult,
+  ): Promise<void> {
     try {
       // Auto-create or find city
       const city = await this.cityService.findOrCreateCity(
@@ -190,10 +202,12 @@ export class WeatherService {
     }
   }
 
-  /**
-   * Save forecast data to database
-   */
-  private async saveForecastData(cityName: string, forecast: ForecastDay[]): Promise<void> {
+  // Save forecast data to database
+
+  private async saveForecastData(
+    cityName: string,
+    forecast: ForecastDay[],
+  ): Promise<void> {
     try {
       // Delete old forecasts for this city (to avoid duplicates)
       await this.prisma.weatherForecast.deleteMany({
@@ -201,7 +215,7 @@ export class WeatherService {
       });
 
       // Save new forecast data
-      const forecastData = forecast.map(day => ({
+      const forecastData = forecast.map((day) => ({
         cityName,
         date: new Date(day.date + 'T00:00:00.000Z'), // Ensure proper UTC date
         tempMin: day.tempMin,
@@ -214,10 +228,14 @@ export class WeatherService {
         skipDuplicates: true, // Safety net for unique constraint
       });
 
-      this.logger.debug(`Saved ${forecastData.length} forecast days for: ${cityName}`);
+      this.logger.debug(
+        `Saved ${forecastData.length} forecast days for: ${cityName}`,
+      );
     } catch (error) {
       // Don't throw error, just log it (non-critical operation)
-      this.logger.error(`Failed to save forecast for ${cityName}: ${error.message}`);
+      this.logger.error(
+        `Failed to save forecast for ${cityName}: ${error.message}`,
+      );
     }
   }
 }
