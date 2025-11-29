@@ -1,5 +1,11 @@
 # Weather Analytics API
 
+![NestJS](https://img.shields.io/badge/nestjs-%23E0234E.svg?style=for-the-badge&logo=nestjs&logoColor=white)
+![TypeScript](https://img.shields.io/badge/typescript-%23007ACC.svg?style=for-the-badge&logo=typescript&logoColor=white)
+![Postgres](https://img.shields.io/badge/postgres-%23316192.svg?style=for-the-badge&logo=postgresql&logoColor=white)
+![Redis](https://img.shields.io/badge/redis-%23DD0031.svg?style=for-the-badge&logo=redis&logoColor=white)
+![Prisma](https://img.shields.io/badge/Prisma-3982CE?style=for-the-badge&logo=Prisma&logoColor=white)
+
 A production-ready weather analytics API built with NestJS, providing real-time weather data, forecasting, and intelligent analytics across multiple cities.
 
 ## 🌟 Features
@@ -49,7 +55,7 @@ A production-ready weather analytics API built with NestJS, providing real-time 
 
 ```bash
 # Clone the repository
-git clone <repository-url>
+git clone https://github.com/vimalbhoutekar/weather-analytics-api.git
 cd weather-analytics-api
 
 # Install dependencies
