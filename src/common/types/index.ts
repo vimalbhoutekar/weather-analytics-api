@@ -1,5 +1,6 @@
 import { Request } from 'express';
 import { IsEnum, IsInt, IsOptional, IsString, Min } from 'class-validator';
+export * from './weather.types';
 
 export enum NodeType {
   Master = 'master',
