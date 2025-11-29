@@ -8,4 +8,4 @@ export * from './mail-queue.config';
 export * from './storage.config';
 export * from './auth.config';
 export * from './google.config';
-export { default as weatherConfig } from './weather.config';
+export * from './weather.config'; 

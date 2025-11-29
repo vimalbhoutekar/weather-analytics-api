@@ -179,6 +179,7 @@ export interface CitiesAnalytics {
   successfulFetches: number;
   failedFetches: number;
   analyzedAt: Date;
+  errors: CityAnalyticsError[]; // Required, not optional
 }
 
 export interface CityAnalyticsError {
